@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Manipulation de vue</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+<div id="monapp">
+
+    <p>Couleur de police: {{couleur}}</p>
+    <label for="rouge">Rouge</label>
+    <input type="radio" id="rouge" value="red" v-model="couleur"/>
+    
+    <br/>
+    <label for="bleu">Bleu</label>
+    <input type="radio" id="bleu" value="blue" v-model="couleur"/>
+
+    <br/>
+    <label for="checkbox">Afficher/cacher le paragraphe?</label>
+    <input type="checkbox" id="checkbox" v-model="affiche"/>
+
+    <p v-show="affiche" :style="{color: couleur}">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Recusandae, dignissimos at nostrum veritatis repudiandae impedit, incidunt nesciunt voluptas illum iusto animi facere, dolor autem fugiat! Velit magni amet omnis consectetur!</p>
+</div>
+<script>
+	const appli = {
+		data () {
+				return {
+					affiche:true,
+                    couleur: ""
+				}
+			},
+        methods: {
+            
+        }
+	};
+	
+Vue.createApp(appli).mount("#monapp");
+</script>
+
+</body>
+</html>

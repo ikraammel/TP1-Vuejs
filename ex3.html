@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Manipulation de vue</title>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+<div id="monapp">
+    <label for="texte">Veuillez saisir le texte sans espaces : </label>
+    <input type="text" id="texte" v-model="texte" @input="verifierEspace">
+    <p v-if="erreurEspace">Le texte ne doit pas contenir d'espaces !</p>
+</div>
+
+
+<script>
+	const appli = {
+		data () {
+				return {
+					texte:"",
+                    erreurEspace: false
+				}
+			},
+        methods: {
+            verifierEspace(){
+                this.erreurEspace = this.texte.includes(' ')
+            }
+        }
+	};
+	
+Vue.createApp(appli).mount("#monapp");
+</script>
+
+</body>
+</html>
